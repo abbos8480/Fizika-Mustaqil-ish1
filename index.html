@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dielektriklarning molekulyar modellari — Nasilloyev Abbos (CYB26-107)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --pos: #f43f5e;
+      --neg: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 86% 24%, rgba(129, 140, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 52% 88%, rgba(244, 63, 94, 0.08), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(17, 24, 39, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn {
+      background: linear-gradient(145deg, rgba(51, 65, 85, 0.65), rgba(15, 23, 42, 0.85));
+      backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-top-color: rgba(255, 255, 255, 0.28);
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 10px 22px rgba(56, 189, 248, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.26);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      border-color: rgba(125, 211, 252, 0.45);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+    }
+    .btn-proof {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.16));
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      padding: 6px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .btn-proof:hover {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.34), rgba(217, 119, 6, 0.26));
+      border-color: #fde68a;
+    }
+    .btn-step {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+    .btn-step.active-step {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(79, 70, 229, 0.25));
+      border-color: var(--accent);
+      color: #e0f2fe;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+    .slide-counter {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: var(--surface-2);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .topbar, .progress-track, .stage, .dots-bar {
+      position: relative;
+      z-index: 2;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 24px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1060px;
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.88), rgba(15, 23, 42, 0.94));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-top-color: rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+      animation: fadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      line-height: 1.18;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f8fafc 30%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    p, li {
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .slide { padding: 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.68), rgba(15, 23, 42, 0.78));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.20);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 26px rgba(2, 6, 23, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.10);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+    .formula-row {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .formula-math {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-size: 1.14rem;
+      color: #f8fafc;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .meta-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-pill span { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-pill strong { font-size: 0.98rem; color: var(--text); }
+
+    .plan-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      perspective: 1100px;
+    }
+    @media (max-width: 720px) { .plan-list { grid-template-columns: 1fr; } }
+    .plan-item {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(129, 140, 248, 0.08) 50%, rgba(15, 23, 42, 0.72));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-top-color: rgba(255, 255, 255, 0.28);
+      border-left-color: rgba(255, 255, 255, 0.20);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .plan-item::before {
+      content: '';
+      position: absolute;
+      inset: -40% -20%;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.22), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .plan-item:hover {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 18px 36px rgba(14, 165, 233, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+    .plan-item:hover::before { opacity: 1; }
+    .plan-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      transform: translateZ(14px);
+    }
+    .plan-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(129, 140, 248, 0.35));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Mini 3D animated widgets on the right side of each plan card */
+    .mini-3d {
+      width: 58px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      perspective: 260px;
+      transform: translateZ(20px);
+    }
+    .sphere-3d {
+      border-radius: 50%;
+      box-shadow: inset -3px -3px 6px rgba(0,0,0,0.45), inset 2px 2px 4px rgba(255,255,255,0.45), 0 4px 10px rgba(0,0,0,0.35);
+    }
+    /* 1: Rotating 3D dipole */
+    .m3-dipole {
+      width: 44px;
+      height: 16px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinDipole 4.2s ease-in-out infinite;
+    }
+    .m3-dipole::before {
+      content: '';
+      position: absolute;
+      left: 10px; right: 10px; top: 7px; height: 2px;
+      background: rgba(203, 213, 225, 0.65);
+    }
+    .m3-neg {
+      position: absolute; left: 0; top: 1px; width: 14px; height: 14px;
+      background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7);
+    }
+    .m3-pos {
+      position: absolute; right: 0; top: 1px; width: 14px; height: 14px;
+      background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48);
+    }
+    @keyframes spinDipole {
+      0%, 100% { transform: rotateY(0deg) rotateZ(-12deg); }
+      50% { transform: rotateY(180deg) rotateZ(12deg); }
+    }
+    /* 2: 3 orbiting spheres */
+    .m3-orbit {
+      width: 42px; height: 42px; position: relative;
+      animation: orbitSpin 5s linear infinite;
+    }
+    .m3-o1, .m3-o2, .m3-o3 {
+      position: absolute; width: 11px; height: 11px;
+    }
+    .m3-o1 { top: 2px; left: 15px; background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7); }
+    .m3-o2 { bottom: 4px; left: 3px; background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48); }
+    .m3-o3 { bottom: 4px; right: 3px; background: radial-gradient(circle at 30% 30%, #6ee7b7, #059669); }
+    @keyframes orbitSpin {
+      from { transform: rotateZ(0deg) rotateX(28deg); }
+      to { transform: rotateZ(360deg) rotateX(28deg); }
+    }
+    /* 3: Nonpolar stretching cloud + nucleus */
+    .m3-cloud {
+      width: 34px; height: 28px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(125, 211, 252, 0.65), rgba(2, 132, 199, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      position: relative;
+      animation: stretchCloud 3s ease-in-out infinite;
+    }
+    .m3-nuc {
+      position: absolute; width: 10px; height: 10px; top: 8px; left: 11px;
+      background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48);
+      animation: shiftNuc 3s ease-in-out infinite;
+    }
+    @keyframes stretchCloud {
+      0%, 100% { transform: scaleX(1) scaleY(1); }
+      50% { transform: scaleX(1.32) scaleY(0.82) translateX(-3px); }
+    }
+    @keyframes shiftNuc {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+    /* 4: Polar pair aligning */
+    .m3-polar {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .m3-pbar {
+      width: 34px; height: 10px; border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 50%, #f43f5e 50%);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.35), 0 3px 8px rgba(0,0,0,0.4);
+      animation: alignPolar 3.2s ease-in-out infinite;
+    }
+    .m3-pbar:nth-child(2) { animation-delay: 0.4s; }
+    @keyframes alignPolar {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(0deg); }
+    }
+    /* 5: Ion lattice 2x2 shifting */
+    .m3-ion {
+      display: grid; grid-template-columns: repeat(2, 13px); gap: 5px;
+    }
+    .m3-ip {
+      width: 13px; height: 13px;
+      background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48);
+      animation: ionShiftP 2.6s ease-in-out infinite;
+    }
+    .m3-in {
+      width: 13px; height: 13px;
+      background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7);
+      animation: ionShiftN 2.6s ease-in-out infinite;
+    }
+    @keyframes ionShiftP { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+    @keyframes ionShiftN { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+    /* 6: Lorents / future 3D ring */
+    .m3-ring-wrap {
+      width: 38px; height: 38px; position: relative;
+      transform-style: preserve-3d;
+    }
+    .m3-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+      animation: ringSpin 4s linear infinite;
+    }
+    .m3-core {
+      position: absolute; width: 12px; height: 12px; top: 13px; left: 13px;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #d97706);
+    }
+    @keyframes ringSpin {
+      from { transform: rotateX(62deg) rotateZ(0deg); }
+      to { transform: rotateX(62deg) rotateZ(360deg); }
+    }
+
+    .sim-box {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(9, 14, 26, 0.95));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-top-color: rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+    canvas.sim-canvas {
+      width: 100%;
+      height: 230px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 35%, #111c33, #070b14);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+      display: block;
+    }
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+    }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); }
+    .kpi-val { font-size: 0.98rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .step-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(30, 41, 59, 0.8);
+    }
+    td { color: #cbd5e1; }
+
+    .dots-bar {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 16px 16px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+      padding: 0;
+    }
+    .dot.active {
+      width: 26px;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    ul.clean { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .tag {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+    }
+
+    /* Proof Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .proof-step {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-left: 3px solid var(--warn);
+    }
+    .proof-step strong { color: var(--warn); font-size: 0.85rem; }
+    .proof-step p { font-size: 0.88rem; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">CYB26-107</span>
+      <span>Dielektriklarning molekulyar modellari</span>
+    </div>
+    <div class="nav-controls">
+      <button class="btn" id="prevBtn" type="button">← Oldingi</button>
+      <span class="slide-counter" id="slideCounter">1 / 16</span>
+      <button class="btn btn-primary" id="nextBtn" type="button">Keyingi →</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 10%"></div></div>
+
+  <main class="stage">
+    <!-- SLIDE 1: Muqova va Reja -->
+    <section class="slide active" data-slide="0">
+      <div class="eyebrow">Fizika fanidan mustaqil ish prezentatsiyasi</div>
+      <h1>Dielektriklarning molekulyar modellari</h1>
+      <p>Elektr dipoldan boshlab dielektriklarning uchta molekulyar modeli, Lorents lokal maydoni, chuqur fizik qonunlar hamda zamonaviy va kelajak texnologiyalaridagi qo'llanilishi.</p>
+
+      <div class="hero-meta">
+        <div class="meta-pill">
+          <span>Ism, familiya</span>
+          <strong>Nasilloyev Abbos</strong>
+        </div>
+        <div class="meta-pill">
+          <span>Guruh</span>
+          <strong>CYB26-107</strong>
+        </div>
+        <div class="meta-pill">
+          <span>Ish turi</span>
+          <strong>Mustaqil ish</strong>
+        </div>
+      </div>
+
+      <h3>Prezentatsiya rejasi (kerakli bo'limga o'tish uchun bosing):</h3>
+      <ul class="plan-list">
+        <li class="plan-item" data-goto="1">
+          <div class="plan-left">
+            <span class="plan-num">1</span>
+            <div><strong>Elektr dipol va uning tuzilishi</strong><br><small style="color:var(--muted)">p = q·l, nimaga bog'liqligi (2–3-slayd)</small></div>
+          </div>
+          <div class="mini-3d" aria-hidden="true">
+            <div class="m3-dipole"><span class="sphere-3d m3-neg"></span><span class="sphere-3d m3-pos"></span></div>
+          </div>
+        </li>
+        <li class="plan-item" data-goto="3">
+          <div class="plan-left">
+            <span class="plan-num">2</span>
+            <div><strong>Dielektriklar va 3 ta molekulyar model</strong><br><small style="color:var(--muted)">E, P birliklari va umumiy ko'rinish (4-slayd)</small></div>
+          </div>
+          <div class="mini-3d" aria-hidden="true">
+            <div class="m3-orbit"><span class="sphere-3d m3-o1"></span><span class="sphere-3d m3-o2"></span><span class="sphere-3d m3-o3"></span></div>
+          </div>
+        </li>
+        <li class="plan-item" data-goto="4">
+          <div class="plan-left">
+            <span class="plan-num">3</span>
+            <div><strong>Qutbsiz dielektrik modeli</strong><br><small style="color:var(--muted)">Elektron siljishi, misollar va ? Isbot (5-slayd)</small></div>
+          </div>
+          <div class="mini-3d" aria-hidden="true">
+            <div class="m3-cloud"><span class="sphere-3d m3-nuc"></span></div>
+          </div>
+        </li>
+        <li class="plan-item" data-goto="5">
+          <div class="plan-left">
+            <span class="plan-num">4</span>
+            <div><strong>Qutbli dielektrik modeli</strong><br><small style="color:var(--muted)">Orientatsion qutblanish va ? Isbot (6-slayd)</small></div>
+          </div>
+          <div class="mini-3d" aria-hidden="true">
+            <div class="m3-polar"><div class="m3-pbar"></div><div class="m3-pbar"></div></div>
+          </div>
+        </li>
+        <li class="plan-item" data-goto="6">
+          <div class="plan-left">
+            <span class="plan-num">5</span>
+            <div><strong>Ion kristall modeli va teshilish</strong><br><small style="color:var(--muted)">NaCl panjara siljishi, ionlanish (7-slayd)</small></div>
+          </div>
+          <div class="mini-3d" aria-hidden="true">
+            <div class="m3-ion"><span class="sphere-3d m3-ip"></span><span class="sphere-3d m3-in"></span><span class="sphere-3d m3-in"></span><span class="sphere-3d m3-ip"></span></div>
+          </div>
+        </li>
+        <li class="plan-item" data-goto="7">
+          <div class="plan-left">
+            <span class="plan-num">6</span>
+            <div><strong>Lorents maydoni, Gauss qonuni va Kelajak</strong><br><small style="color:var(--muted)">Segneto/pyezoelektriklar, hayotda qo'llanish (8–16-slayd)</small></div>
+          </div>
+          <div class="mini-3d" aria-hidden="true">
+            <div class="m3-ring-wrap"><div class="m3-ring"></div><span class="sphere-3d m3-core"></span></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 2: Elektr dipol tuzilishi + q, l slayderlari -->
+    <section class="slide" data-slide="1">
+      <div class="eyebrow">1-reja (1-qism) • Elektr dipol</div>
+      <h2>Elektr dipol nima va u nimalardan tashkil topgan?</h2>
+      <div class="grid-2">
+        <div>
+          <p><strong>Elektr dipol</strong> — bir-biridan juda kichik <em>l</em> masofada joylashgan, miqdori teng, lekin ishorasi qarama-qarshi ikkita zaryad (<strong>+q</strong> va <strong>−q</strong>) juftligidir (mitti elektr "magnitcha").</p>
+          <div class="formula-row">
+            <span class="formula-math">p = q · l</span>
+            <span style="font-size:0.8rem; color:var(--muted)">Yo'nalishi: − dan + ga</span>
+          </div>
+          <h3>Dipol momenti nimaga bog'liq?</h3>
+          <ul class="clean">
+            <li><strong>Zaryad miqdoriga (q):</strong> Qutblardagi zaryad qancha katta bo'lsa, dipol shuncha kuchli bo'ladi.</li>
+            <li><strong>Elka masofaga (l):</strong> Musbat va manfiy markazlar bir-biridan qancha uzoqlashsa, <em>p</em> shuncha ortadi.</li>
+            <li><strong>Birligi:</strong> Kulon · metr (<strong>C·m</strong>), molekulalarda esa ko'pincha <em>Debay (D)</em> ishlatiladi.</li>
+          </ul>
+        </div>
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem">Interaktiv dipol: q va l ni o'zgartiring</strong>
+            <span class="badge" id="dpOutBadge">p = 1.00</span>
+          </div>
+          <canvas class="sim-canvas" id="dipoleStructCanvas"></canvas>
+          <div class="control-row">
+            <div class="control-header"><span>Zaryad miqdori (q)</span><strong id="dpQVal">1.0 q₀</strong></div>
+            <input type="range" id="dpQSlider" min="1" max="5" step="0.5" value="1" />
+          </div>
+          <div class="control-row">
+            <div class="control-header"><span>Elka masofa (l)</span><strong id="dpLVal">1.0 l₀</strong></div>
+            <input type="range" id="dpLSlider" min="1" max="5" step="0.5" value="1" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Elektr dipol maydon ta'sirida (Bosqichma-bosqich animatsiya) -->
+    <section class="slide" data-slide="2">
+      <div class="eyebrow">1-reja (2-qism) • Maydon ta'siri</div>
+      <h2>Elektr dipol elektr maydonda qanday o'zgaradi?</h2>
+      <div class="grid-2">
+        <div>
+          <p>Bir jinsli tashqi elektr maydon (<strong>E</strong>) dipolni joyidan siljitib yubormaydi, balki uni <strong>burib tekislaydi</strong>:</p>
+          <ul class="clean" style="margin-top:10px">
+            <li><strong>1-bosqich (E = 0):</strong> Maydon yo'q, dipolga hech qanday kuch ta'sir qilmaydi, u qiyshiq turishi mumkin.</li>
+            <li><strong>2-bosqich (Kuchlar paydo bo'ladi):</strong> Maydon yoqilganda <strong>+q</strong> uchiga maydon bo'ylab <strong>F⁺</strong>, <strong>−q</strong> uchiga qarshi tomonga <strong>F⁻</strong> kuch ta'sir qiladi.</li>
+            <li><strong>3-bosqich (Burilish va tizilish):</strong> Bu ikki kuch jufti aylantiruvchi moment hosil qiladi va dipol maydon chiziqlari bo'ylab tizilib oladi.</li>
+          </ul>
+          <div class="formula-row">
+            <span class="formula-math">M = p · E · sin(α)</span>
+            <button class="btn btn-proof" type="button" data-proof="dipoleTorque">? Isbot</button>
+          </div>
+        </div>
+        <div class="sim-box">
+          <strong style="font-size:0.9rem">Bosqichma-bosqich animatsiya (tugmalarni bosing):</strong>
+          <div class="step-bar">
+            <button class="btn btn-step active-step" type="button" id="dpStep1">1. E = 0 (Tinch)</button>
+            <button class="btn btn-step" type="button" id="dpStep2">2. Kuchlar (F⁺, F⁻)</button>
+            <button class="btn btn-step" type="button" id="dpStep3">3. Burilish animatsiyasi</button>
+          </div>
+          <canvas class="sim-canvas" id="dipoleFieldCanvas"></canvas>
+          <p id="dpStepDesc" style="font-size:0.83rem; color:var(--muted)">1-bosqich: Tashqi maydon o'chirilgan. Dipol burchak ostida tinch turibdi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Dielektriklar, E, P birliklari va 3 xil model -->
+    <section class="slide" data-slide="3">
+      <div class="eyebrow">2-reja • Umumiy asos</div>
+      <h2>Dielektriklar va elektr maydonda 3 xil molekulyar ko'rinish</h2>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="card">
+          <h3>Asosiy kattaliklar va birliklari</h3>
+          <ul class="clean">
+            <li><strong>E (Elektr maydon):</strong> Batareyaga ulangan plastinalar orasida hosil bo'ladi ($E = U/d$). Birligi: <strong>V/m</strong>.</li>
+            <li><strong>P (Qutblanish vektori):</strong> 1 m³ hajmdagi jami dipollar momenti ($P = \sum p_i / V$). Birligi: $\frac{\text{C}\cdot\text{m}}{\text{m}^3} = \mathbf{\text{C}/\text{m}^2}$.</li>
+            <li><strong>ε (Dielektrik singdiruvchanlik):</strong> Modda ichida maydon necha marta susayishini ko'rsatadi.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Modda tuzilishiga ko'ra 3 ta model</h3>
+          <ul class="clean">
+            <li><strong>1. Qutbsiz model:</strong> Molekula simmetrik, maydonsiz dipol yo'q ($p_0 = 0$), maydonda cho'ziladi.</li>
+            <li><strong>2. Qutbli model:</strong> Tayyor dipol bor ($p_0 \neq 0$), maydonda kompas ignasidek tiziladi.</li>
+            <li><strong>3. Ion kristall model:</strong> Molekula yo'q, `+` va `−` ionlar panjarasi qarama-qarshi ozgina siljiydi.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card" style="border-top:3px solid var(--accent)">
+          <h3>Qutbsiz misollar</h3>
+          <p style="font-size:0.84rem">H₂, N₂, O₂, havo, CH₄, benzol, polietilen, parafin.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--pos)">
+          <h3>Qutbli misollar</h3>
+          <p style="font-size:0.84rem">Suv (H₂O), spirt, aseton, HCl, NH₃, qog'oz (sellyuloza).</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--ok)">
+          <h3>Ion kristall misollar</h3>
+          <p style="font-size:0.84rem">Osh tuzi (NaCl), KCl, KBr, slyuda, kvars (SiO₂), keramika.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Qutbsiz dielektrik modeli + ? Isbot -->
+    <section class="slide" data-slide="4">
+      <div class="eyebrow">3-reja • Elektron qutblanish</div>
+      <h2>Qutbsiz dielektrik modeli</h2>
+      <div class="grid-2">
+        <div>
+          <p>Molekula simmetrik bo'lgani uchun maydon yo'qligida (`E = 0`) musbat yadro va manfiy elektron buluti markazlari ustma-ust tushadi (`p₀ = 0`).</p>
+          <p style="margin-top:8px">Maydon yoqilganda elektron buluti chapga, yadro o'ngga elastik siljib, <strong>vaqtinchalik dipol</strong> hosil qiladi. Issiqlik harakati bunga ta'sir qilmaydi, shu sababli <strong>haroratga bog'liq emas</strong>.</p>
+          <div class="formula-row">
+            <span class="formula-math">p = α · ε₀ · E<sub>lok</sub></span>
+            <button class="btn btn-proof" type="button" data-proof="nonpolar">? Isbot</button>
+          </div>
+          <div class="formula-row">
+            <span class="formula-math">(ε − 1) / (ε + 2) = n · α / 3</span>
+            <span style="font-size:0.78rem; color:var(--muted)">Klauzius–Mossotti</span>
+          </div>
+          <div class="tag-list">
+            <span class="tag">N₂, O₂, H₂</span><span class="tag">Benzol</span><span class="tag">Polietilen</span><span class="tag">Parafin</span>
+          </div>
+        </div>
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem">Animatsiya: Elektron bulut siljishi</strong>
+            <span class="badge" id="npBadge">E = 0</span>
+          </div>
+          <canvas class="sim-canvas" id="npCanvas"></canvas>
+          <div class="control-row">
+            <div class="control-header"><span>Tashqi maydon (E)</span><strong id="npEVal">0 %</strong></div>
+            <input type="range" id="npSlider" min="0" max="100" value="0" />
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi"><div class="kpi-label">Markazlar siljishi</div><div class="kpi-val" id="npShift">0.00 pm</div></div>
+            <div class="kpi"><div class="kpi-label">Induksiyalangan p</div><div class="kpi-val" id="npDipole">0.00 × 10⁻³⁰ C·m</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Qutbli dielektrik modeli + ? Isbot -->
+    <section class="slide" data-slide="5">
+      <div class="eyebrow">4-reja • Orientatsion qutblanish</div>
+      <h2>Qutbli dielektrik modeli</h2>
+      <div class="grid-2">
+        <div>
+          <p>Assimetrik molekulalarda (masalan, suv H₂O) maydon bo'lmasa ham <strong>tayyor doimiy dipol</strong> bor (`p₀ ≠ 0`), lekin issiqlik harakati tufayli ular tartibsiz yotadi.</p>
+          <p style="margin-top:8px">Maydon berilganda dipollar bir tomonga tiziladi; harorat `T` oshsa, issiqlik xaosi ularni yana chalkashtirib yuboradi (<strong>`1/T` ga teskari bog'liq</strong>).</p>
+          <div class="formula-row">
+            <span class="formula-math">P<sub>or</sub> = (n · p₀² / 3 k<sub>B</sub> T) · E<sub>lok</sub></span>
+            <button class="btn btn-proof" type="button" data-proof="polar">? Isbot</button>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Suv (H₂O)</span><span class="tag">Spirtlar</span><span class="tag">HCl</span><span class="tag">NH₃</span><span class="tag">Aseton</span>
+          </div>
+        </div>
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem">Animatsiya: Dipollar orientatsiyasi</strong>
+            <span class="badge" id="plBadge">Tartib: 0%</span>
+          </div>
+          <canvas class="sim-canvas" id="plCanvas"></canvas>
+          <div class="control-row">
+            <div class="control-header"><span>Tashqi maydon (E)</span><strong id="plEVal">25 %</strong></div>
+            <input type="range" id="plESlider" min="0" max="100" value="25" />
+          </div>
+          <div class="control-row">
+            <div class="control-header"><span>Harorat (T)</span><strong id="plTVal">300 K</strong></div>
+            <input type="range" id="plTSlider" min="100" max="800" value="300" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Ion kristall modeli va teshilish -->
+    <section class="slide" data-slide="6">
+      <div class="eyebrow">5-reja • Kristall panjara va kuchli maydon</div>
+      <h2>Ion kristall modeli va kuchli maydonda ionlanish</h2>
+      <div class="grid-2">
+        <div>
+          <p><strong>NaCl</strong> kabi tuzlarda alohida molekula bo'lmaydi. Musbat (`Na⁺`) va manfiy (`Cl⁻`) ionlar qattiq panjarada turadi.</p>
+          <ul class="clean" style="margin-top:8px">
+            <li><strong>Nega ikki tarafga o'tib ketmaydi?</strong> Qattiq ion bog'lanish ("prujinalar") ularni ushlab turadi — ular faqat <strong>ozgina siljib</strong> to'xtaydi. (Faqat suvda eriganda elektrolitga aylanib oqib ketadi).</li>
+            <li><strong>Kuchli maydonda teshilish (ionlanish):</strong> Agar maydon juda kuchaysa, elektronlar atomdan butunlay uzilib chiqadi (<em>zarbiy ionlanish</em>) va dielektrik tok o'tkazib yuboradi.</li>
+          </ul>
+          <div class="formula-row">
+            <span class="formula-math">p<sub>ion</sub> = q · (Δx₊ − Δx₋)</span>
+            <span style="font-size:0.78rem; color:var(--muted)">Ion siljish dipoli</span>
+          </div>
+        </div>
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem">NaCl panjarasi (E = 0 vs E &gt; 0)</strong>
+            <button class="btn btn-primary" id="ionBtn" type="button" style="padding:5px 12px; font-size:0.8rem">Maydonni yoqish (E &gt; 0)</button>
+          </div>
+          <canvas class="sim-canvas" id="ionCanvas"></canvas>
+          <p id="ionCap" style="font-size:0.83rem; color:var(--muted)">E = 0: Musbat (Na⁺) va manfiy (Cl⁻) ionlar simmetrik panjarada turibdi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Lorents lokal maydoni va Gauss qonuni -->
+    <section class="slide" data-slide="7">
+      <div class="eyebrow">6-reja (1-qism) • Chuqur qonunlar</div>
+      <h2>Lorents lokal maydoni va Dielektriklar uchun Gauss qonuni</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Lorents lokal maydoni</h3>
+          <p style="font-size:0.88rem">Bitta molekulaga tashqi `E` dan tashqari atrofdagi qo'shni qutblangan molekulalar maydoni ham qo'shiladi:</p>
+          <div class="formula-row">
+            <span class="formula-math">E<sub>lok</sub> = E + P / (3ε₀)</span>
+            <button class="btn btn-proof" type="button" data-proof="lorentz">? Isbot</button>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted)">Bu yerdagi `3` soni Lorentsning xayoliy sharchasi (sfera) geometriyasidan, `ε₀` esa C/m² ni V/m ga o'tkazishdan keladi.</p>
+        </div>
+        <div class="card">
+          <h3>2. Elektr siljish vektori (D) va Gauss qonuni</h3>
+          <p style="font-size:0.88rem">Muhandislar bog'langan zaryadlarni alohida hisoblamasligi uchun <strong>elektr siljish vektori D</strong> kiritilgan:</p>
+          <div class="formula-row">
+            <span class="formula-math">D = ε₀ · E + P = ε₀ · ε · E</span>
+            <button class="btn btn-proof" type="button" data-proof="gauss">? Isbot</button>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted)">Yopiq sirtdan o'tuvchi `D` oqimi faqat <strong>erkin zaryadlarga</strong> teng (`∮ D·dS = q_erkin`), bog'langan zaryadlar avtomatik hisobga olinadi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Segnetoelektriklar va Pyezoelektrik effekt -->
+    <section class="slide" data-slide="8">
+      <div class="eyebrow">6-reja (2-qism) • Maxsus dielektrik hodisalar</div>
+      <h2>Segnetoelektriklar va Pyezoelektrik effekt</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Segnetoelektriklar ("xotirali" kristallar)</h3>
+          <p style="font-size:0.88rem">Bariy titanat ($\text{BaTiO}_3$) kabi maxsus kristallarda elektr maydon o'chirilgandan keyin ham qutblanish <strong>saqlanib qoladi</strong>.</p>
+          <ul class="clean" style="margin-top:8px">
+            <li><strong>Gisterezis sirtmog'i:</strong> Qutblanish maydon tarixini "eslab qoladi".</li>
+            <li><strong>Kyuri nuqtasi:</strong> Ma'lum haroratdan oshsa, xotira xususiyati yo'qolib oddiy dielektrikka aylanadi.</li>
+            <li><strong>ε qiymati:</strong> O'n minglab ($\varepsilon \sim 10^4$) bo'lishi mumkin!</li>
+          </ul>
+        </div>
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem">Pyezoelektrik effekt (bosim → elektr toki)</strong>
+            <button class="btn btn-primary" id="piezoBtn" type="button" style="padding:5px 12px; font-size:0.8rem">Kristallni siqish</button>
+          </div>
+          <canvas class="sim-canvas" id="piezoCanvas"></canvas>
+          <p id="piezoCap" style="font-size:0.83rem; color:var(--muted)">Kvars kristalli tinch holatda: uchlarida kuchlanish = 0 V.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Hayotda qo'llanilishi, Kelajak va Qiyosiy jadval -->
+    <section class="slide" data-slide="9">
+      <div class="eyebrow">6-reja (3-qism) • Amaliyot va kelajak</div>
+      <h2>Hayotdagi foydasi, qiyosiy jadval va kelajak texnologiyalari</h2>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="card">
+          <h3>Bugungi hayotda qayerda ishlatiladi?</h3>
+          <ul class="clean">
+            <li><strong>Smartfon protsessorlari:</strong> Tranzistorlar ichidagi nanometrlik HfO₂ (High-κ) dielektrik qatlami.</li>
+            <li><strong>Pyezoelektriklar:</strong> Gaz plitasi zajigalkasi, UZI (ultratovush) apparati, kvars soatlar.</li>
+            <li><strong>Mikroto'lqinli pech:</strong> 2.45 GHz to'lqin suvning qutbli dipollarini aylantirib taomni isitadi.</li>
+            <li><strong>Yuqori voltli izolyatorlar:</strong> Elektr simlaridagi farfor va shisha himoyalar.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Kelajakda nimalar bo'ladi?</h3>
+          <ul class="clean">
+            <li><strong>FeRAM (o'chmaydigan xotira):</strong> Elektr o'chsa ham ma'lumotni saqlaydigan, ming marta tezkor segnetoelektrik chiplar.</li>
+            <li><strong>5–10 soniyada quvvatlanadigan elektromobil:</strong> Nanokompozit dielektrik superkondensatorlar.</li>
+            <li><strong>Energiya yig'uvchi poyabzal va yo'llar:</strong> Qadam va mashina bosimidan bepul tok oluvchi pyezogeneratorlar.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Model</th><th>Maydonsiz dipol</th><th>Mexanizm</th><th>Harorat ta'siri</th><th>Misollar</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Qutbsiz</strong></td><td>Yo'q (p₀ = 0)</td><td>Elektron bulut siljishi</td><td>Bog'liq emas</td><td>H₂, N₂, polietilen</td></tr>
+            <tr><td><strong>Qutbli</strong></td><td>Bor (p₀ ≠ 0)</td><td>Orientatsion tizilish</td><td>Teskari (∝ 1/T)</td><td>Suv, spirt, HCl</td></tr>
+            <tr><td><strong>Ion kristall</strong></td><td>Panjara yacheykasi</td><td>Ion panjara siljishi</td><td>Juda kuchsiz</td><td>NaCl, KBr, kvars</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- SLIDE 11: Bog'langan zaryadlar va Chegara shartlari -->
+    <section class="slide" data-slide="10">
+      <div class="eyebrow">Chuqur qonunlar • Bog'langan zaryadlar</div>
+      <h2>Bog'langan zaryadlar va Dielektriklar chegarasidagi shartlar</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Bog'langan sirt va hajmiy zaryadlar</h3>
+          <p style="font-size:0.88rem">Dielektrik qutblanganda uning ichida zaryadlar bir-birini qoplaydi, lekin sirtida qoplanmagan <strong>bog'langan sirt zaryadlari (σ<sub>b</sub>)</strong> paydo bo'ladi:</p>
+          <div class="formula-row">
+            <span class="formula-math">σ<sub>b</sub> = P<sub>n</sub> = P · cos(θ)</span>
+            <button class="btn btn-proof" type="button" data-proof="boundary">? Isbot</button>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted)">Aynan shu sirt zaryadlari dielektrik ichida tashqi maydonga qarshi ichki maydon hosil qilib, maydonni <em>ε</em> marta susaytiradi.</p>
+        </div>
+        <div class="card">
+          <h3>Ikki dielektrik chegarasida maydon sinishi</h3>
+          <p style="font-size:0.88rem">Elektr maydon <em>ε₁</em> muhitdan <em>ε₂</em> muhitga o'tganda chiziqlar xuddi yorug'lik nuridek <strong>sinadi</strong>:</p>
+          <ul class="clean" style="margin-top:8px">
+            <li><strong>Tangensial tashkil etuvchi uzluksiz:</strong> $E_{1\tau} = E_{2\tau}$</li>
+            <li><strong>Normal siljish vektori uzluksiz:</strong> $D_{1n} = D_{2n} \Rightarrow \varepsilon_1 E_{1n} = \varepsilon_2 E_{2n}$</li>
+          </ul>
+          <div class="formula-row">
+            <span class="formula-math">tan(α₁) / tan(α₂) = ε₁ / ε₂</span>
+            <span style="font-size:0.78rem; color:var(--muted)">Chiziqlarning sinish qonuni</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: Dielektrik dispersiyasi va Yo'qotishlar -->
+    <section class="slide" data-slide="11">
+      <div class="eyebrow">Chuqur qonunlar • O'zgaruvchan maydon</div>
+      <h2>Dielektrik dispersiyasi ε(ω) va Maksvell formulasi</h2>
+      <div class="grid-2">
+        <div>
+          <p>O'zgaruvchan elektr maydon chastotasi (<strong>ω</strong>) ortgan sari barcha dipollar maydon ortidan burilishga ulgurmay qoladi — bu hodisa <strong>dielektrik dispersiyasi</strong> deyiladi:</p>
+          <ul class="clean" style="margin-top:8px">
+            <li><strong>Past chastota (kHz–MHz):</strong> Orientatsion, ion va elektron qutblanishlarning barchasi ulguradi (ε maksimal).</li>
+            <li><strong>GHz diapazoni:</strong> Qutbli dipollar orqada qolib ishqalanadi — <strong>dielektrik yo'qotishlar (tan δ)</strong> va issiqlik ajraladi.</li>
+            <li><strong>Optik chastota (10¹⁵ Hz):</strong> Faqat elektronlar tebranadi va <strong>Maksvell qonuni</strong> bajariladi:</li>
+          </ul>
+          <div class="formula-row">
+            <span class="formula-math">n = √ε</span>
+            <span style="font-size:0.78rem; color:var(--muted)">Yorug'lik sindirish ko'rsatkichi</span>
+          </div>
+        </div>
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem">Chastota bo'yicha ε(ω) o'zgarishi</strong>
+            <span class="badge" id="dispBadge">Past chastota</span>
+          </div>
+          <canvas class="sim-canvas" id="dispCanvas"></canvas>
+          <div class="control-row">
+            <div class="control-header"><span>Maydon chastotasi (log ω)</span><strong id="dispFVal">10³ Hz (Radio)</strong></div>
+            <input type="range" id="dispSlider" min="1" max="100" value="15" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: Energiya zichligi, Kyuri-Veyss va Elektretlar -->
+    <section class="slide" data-slide="12">
+      <div class="eyebrow">Chuqur qonunlar • Energiya va Elektretlar</div>
+      <h2>Maydon energiyasi, Kyuri–Veyss qonuni va Elektretlar</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Energiya zichligi</h3>
+          <p style="font-size:0.86rem">Dielektrik ichidagi elektr maydon energiyasi faqat bo'shliqda emas, cho'zilgan dipollarda ham saqlanadi:</p>
+          <div class="formula-row">
+            <span class="formula-math">w = ½ · ε₀ · ε · E²</span>
+            <button class="btn btn-proof" type="button" data-proof="energy">? Isbot</button>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted)">Birligi: J/m³. Shu sababli dielektrik kiritilganda kondensator energiyasi o'zgaradi.</p>
+        </div>
+        <div class="card">
+          <h3>Kyuri–Veyss qonuni</h3>
+          <p style="font-size:0.86rem">Segnetoelektriklar Kyuri haroratidan (<em>T<sub>K</sub></em>) yuqorida oddiy qutbli dielektrikka aylanadi va ε keskin pasayadi:</p>
+          <div class="formula-row">
+            <span class="formula-math">ε = C / (T − T<sub>K</sub>)</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted)">Bu qonun faza o'tishlari va xotira chiplarining ishchi haroratini belgilaydi.</p>
+        </div>
+        <div class="card">
+          <h3>Elektretlar</h3>
+          <p style="font-size:0.86rem"><strong>Elektret</strong> — doimiy magnitning elektr analogi! Tashqi maydon o'chirilgandan keyin ham yillar davomida qutblangan holda qoladigan dielektrik.</p>
+          <ul class="clean" style="margin-top:8px">
+            <li style="font-size:0.82rem"><strong>Mikrofonlar:</strong> Telefon va studiya elektret mikrofonlari.</li>
+            <li style="font-size:0.82rem"><strong>Tibbiy filtrlar:</strong> N95 niqoblarida changni tortuvchi elektrostatik tolalar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 3D Laboratoriya 1 (Kondensator va Dielektrik kiritish) -->
+    <section class="slide" data-slide="13">
+      <div class="eyebrow">3D Virtual Laboratoriya №1 • O'yin-tajriba</div>
+      <h2>3D Laboratoriya: Kondensatorga dielektrik kiritish</h2>
+      <div class="grid-2">
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:0.9rem">Dielektrik materialni tanlang:</strong>
+            <div class="step-bar">
+              <button class="btn btn-step active-step" type="button" data-diel="1">Vakuum (ε=1)</button>
+              <button class="btn btn-step" type="button" data-diel="2.3">Polietilen (2.3)</button>
+              <button class="btn btn-step" type="button" data-diel="6">Shisha (6)</button>
+              <button class="btn btn-step" type="button" data-diel="80">Suv (80)</button>
+            </div>
+          </div>
+          <canvas class="sim-canvas" id="lab1Canvas" style="height:250px"></canvas>
+          <div class="control-row">
+            <div class="control-header"><span>Kuchlanish (U)</span><strong id="lab1UVal">12 V</strong></div>
+            <input type="range" id="lab1USlider" min="1" max="24" value="12" />
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+          <div class="card">
+            <h3>Tajriba maqsadi va kuzatish</h3>
+            <p style="font-size:0.88rem">3D kondensator plastinalari orasiga turli dielektriklarni kiritganingizda, ichki dipollar tizilib tashqi maydonni susaytiradi, natijada kondensatorning <strong>sig'imi (C)</strong> va saqlanadigan zaryadi keskin ortadi.</p>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi"><div class="kpi-label">Sig'im (C = ε·C₀)</div><div class="kpi-val" id="lab1COut">10.0 pF</div></div>
+            <div class="kpi"><div class="kpi-label">Ichki maydon (E = E₀/ε)</div><div class="kpi-val" id="lab1EOut">100.0 %</div></div>
+            <div class="kpi"><div class="kpi-label">To'plangan zaryad (q = C·U)</div><div class="kpi-val" id="lab1QOut">120 pC</div></div>
+            <div class="kpi"><div class="kpi-label">Energiya (W = ½CU²)</div><div class="kpi-val" id="lab1WOut">0.72 nJ</div></div>
+          </div>
+          <div class="formula-row" style="margin:0">
+            <span class="formula-math">C = ε · ε₀ · S / d</span>
+            <span style="font-size:0.78rem; color:var(--ok)">3D real vaqt hisobi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 3D Laboratoriya 2 (Dielektrik teshilishi va Issiqlik sinovi) -->
+    <section class="slide" data-slide="14">
+      <div class="eyebrow">3D Virtual Laboratoriya №2 • Ekstremal sinov</div>
+      <h2>3D Laboratoriya: Dielektrik teshilishi (Proboy) va Harorat</h2>
+      <div class="grid-2">
+        <div class="sim-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem">3D Yuqori kuchlanish kamerasi</strong>
+            <span class="badge" id="lab2Status">Holat: Barqaror dielektrik</span>
+          </div>
+          <canvas class="sim-canvas" id="lab2Canvas" style="height:250px"></canvas>
+          <div class="control-row">
+            <div class="control-header"><span>Maydon kuchlanganligi (E)</span><strong id="lab2EVal">15 kV/mm</strong></div>
+            <input type="range" id="lab2ESlider" min="1" max="50" value="15" />
+          </div>
+          <div class="control-row">
+            <div class="control-header"><span>Kamera harorati (T)</span><strong id="lab2TVal">300 K</strong></div>
+            <input type="range" id="lab2TSlider" min="200" max="900" value="300" />
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+          <div class="card">
+            <h3>Tajriba sharti</h3>
+            <p style="font-size:0.88rem">Maydonni (<strong>E</strong>) oshirib boring! <strong>30 kV/mm</strong> kritik chegaradan oshganda, bog'langan elektronlar atomdan uzilib chiqadi (<em>zarbiy ionlanish</em>) va 3D kamerada chaqmoqsimon teshilish (proboy) boshlanadi.</p>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi"><div class="kpi-label">Kritik chegara (E_kr)</div><div class="kpi-val" style="color:var(--warn)">30 kV/mm</div></div>
+            <div class="kpi"><div class="kpi-label">Erkin elektronlar</div><div class="kpi-val" id="lab2ElecOut">0 %</div></div>
+          </div>
+          <div class="card">
+            <h3>Harorat ta'siri</h3>
+            <p style="font-size:0.84rem">Harorat <strong>T</strong> ko'tarilganda molekulalar tebranishi kuchayadi va teshilish yanada osonroq yuz beradi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: Xulosa -->
+    <section class="slide" data-slide="15">
+      <div class="eyebrow">Yakuniy qism • Xulosa</div>
+      <h2>Xulosa va asosiy natijalar</h2>
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="card" style="border-top:3px solid var(--accent)">
+          <h3>1. Dipol — asosiy kalit</h3>
+          <p style="font-size:0.86rem">Dielektriklarning barcha elektr xossalari mikroskopik dipollar ($ec{p} = qec{l}$) hosil bo'lishi yoki maydon bo'ylab tizilishi bilan tushuntiriladi.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--pos)">
+          <h3>2. Uchta molekulyar model</h3>
+          <p style="font-size:0.86rem">Qutbsiz (elektron siljishi), qutbli (orientatsion tizilish, $\propto 1/T$) va ion kristall (panjara siljishi) modellari moddalarning $arepsilon$ xossasini ochib beradi.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--ok)">
+          <h3>3. Fan va kelajak</h3>
+          <p style="font-size:0.86rem">Lorents, Klauzius–Mossotti va Gauss qonunlari zamonaviy protsessorlar, pyezogeneratorlar va kelajakdagi tezkor FeRAM hamda superkondensatorlarning poydevoridir.</p>
+        </div>
+      </div>
+      <div class="card" style="text-align:center; background:linear-gradient(135deg, rgba(56,189,248,0.14), rgba(129,140,248,0.14))">
+        <h3 style="font-size:1.15rem; margin-bottom:6px">E'tiboringiz uchun rahmat!</h3>
+        <p style="font-size:0.9rem"><strong>Nasilloyev Abbos</strong> • Guruh: <strong>CYB26-107</strong> • Fizika mustaqil ishi</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="dots-bar" id="dotsBar" aria-label="Slaydlar"></nav>
+
+  <!-- Proof Modal -->
+  <div class="modal-backdrop" id="proofModal" role="dialog" aria-modal="true" aria-labelledby="proofTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="proofTitle" style="font-size:1.05rem; color:var(--warn)">Formulaning kelib chiqish isboti</strong>
+        <button class="btn" id="closeProofBtn" type="button" style="padding:4px 10px">Yopish ✕</button>
+      </div>
+      <div id="proofBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      const dotsBar = document.getElementById('dotsBar');
+
+      function buildDots() {
+        dotsBar.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot' + (i === current ? ' active' : '');
+          b.setAttribute('aria-label', (i + 1) + '-slayd');
+          b.addEventListener('click', () => goTo(i));
+          dotsBar.appendChild(b);
+        }
+      }
+
+      function sizeCanvas(c) {
+        const rect = c.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(280, Math.floor(rect.width));
+        const h = 220;
+        if (c.width !== w * dpr || c.height !== h * dpr) {
+          c.width = w * dpr;
+          c.height = h * dpr;
+        }
+        const ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function goTo(idx) {
+        if (idx < 0 || idx >= total) return;
+        slides[current].classList.remove('active');
+        current = idx;
+        slides[current].classList.add('active');
+        counter.textContent = (current + 1) + ' / ' + total;
+        progressFill.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+        Array.from(dotsBar.children).forEach((d, i) => d.classList.toggle('active', i === current));
+
+        if (current === 1) drawDipoleStruct();
+        if (current === 2) drawDipoleField();
+        if (current === 4) drawNonpolar();
+        if (current === 5) drawPolar();
+        if (current === 6) drawIon();
+        if (current === 8) drawPiezo();
+        if (current === 11) drawDisp();
+        if (current === 13) drawLab1();
+        if (current === 14) drawLab2();
+        if (current === 10) drawLab1();
+        if (current === 11) drawLab2();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      document.querySelectorAll('.plan-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const t = parseInt(item.getAttribute('data-goto'), 10);
+          if (!isNaN(t)) goTo(t);
+        });
+        item.addEventListener('mousemove', (e) => {
+          const r = item.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          const rx = ((y - 50) / 50) * -6;
+          const ry = ((x - 50) / 50) * 8;
+          item.style.setProperty('--mx', x.toFixed(1) + '%');
+          item.style.setProperty('--my', y.toFixed(1) + '%');
+          item.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
+        });
+        item.addEventListener('mouseleave', () => {
+          item.style.transform = '';
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (document.getElementById('proofModal').classList.contains('open')) {
+          if (e.key === 'Escape') closeProof();
+          return;
+        }
+        if (e.key === 'ArrowRight') goTo(current + 1);
+        if (e.key === 'ArrowLeft') goTo(current - 1);
+      });
+
+      // --- 3D Volumetric Canvas Helpers ---
+      function draw3DSphere(ctx, x, y, r, cLight, cMid, cDark, label, labelColor) {
+        ctx.save();
+        // soft floor shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.beginPath();
+        ctx.ellipse(x + 2, y + r * 0.95, r * 0.8, r * 0.25, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const g = ctx.createRadialGradient(x - r * 0.34, y - r * 0.34, r * 0.08, x, y, r);
+        g.addColorStop(0, cLight);
+        g.addColorStop(0.55, cMid);
+        g.addColorStop(1, cDark);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // specular gloss
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+        ctx.beginPath();
+        ctx.ellipse(x - r * 0.32, y - r * 0.36, r * 0.28, r * 0.15, -0.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (label) {
+          ctx.fillStyle = labelColor || '#ffffff';
+          ctx.font = 'bold ' + Math.max(10, Math.round(r * 0.72)) + 'px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, x, y + 0.5);
+        }
+        ctx.restore();
+      }
+
+      function draw3DRod(ctx, x1, y1, x2, y2, thickness) {
+        ctx.save();
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const g = ctx.createLinearGradient(
+          (x1 + x2) / 2 + nx * thickness, (y1 + y2) / 2 + ny * thickness,
+          (x1 + x2) / 2 - nx * thickness, (y1 + y2) / 2 - ny * thickness
+        );
+        g.addColorStop(0, '#334155');
+        g.addColorStop(0.45, '#cbd5e1');
+        g.addColorStop(1, '#1e293b');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = thickness;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFieldRibbons(ctx, w, h, alpha) {
+        ctx.save();
+        [34, h / 2, h - 34].forEach((y) => {
+          const grad = ctx.createLinearGradient(20, y, w - 20, y);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0.05)');
+          grad.addColorStop(0.5, 'rgba(56, 189, 248, ' + alpha + ')');
+          grad.addColorStop(1, 'rgba(129, 140, 248, ' + alpha + ')');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(24, y);
+          ctx.lineTo(w - 24, y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(w - 32, y - 4);
+          ctx.lineTo(w - 24, y);
+          ctx.lineTo(w - 32, y + 4);
+          ctx.stroke();
+        });
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText('E →', 26, 20);
+        ctx.restore();
+      }
+
+      // --- SLIDE 2: 3D Dipole structure ---
+      const dpQ = document.getElementById('dpQSlider');
+      const dpL = document.getElementById('dpLSlider');
+      const dpQVal = document.getElementById('dpQVal');
+      const dpLVal = document.getElementById('dpLVal');
+      const dpOut = document.getElementById('dpOutBadge');
+      const dpStructCanvas = document.getElementById('dipoleStructCanvas');
+
+      function drawDipoleStruct() {
+        const q = Number(dpQ.value);
+        const l = Number(dpL.value);
+        const p = q * l;
+        dpQVal.textContent = q.toFixed(1) + ' q₀';
+        dpLVal.textContent = l.toFixed(1) + ' l₀';
+        dpOut.textContent = 'p = ' + p.toFixed(2) + ' p₀';
+
+        const { ctx, w, h } = sizeCanvas(dpStructCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const halfLen = 28 + l * 22;
+        const rad = 14 + q * 2.5;
+        const cx = w / 2;
+        const cy = h / 2 + 8 + Math.sin((masterTime || 0) * 0.003) * 4;
+
+        // 3D perspective platform grid
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + rad + 18, halfLen + 45, 16, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 3D p vector glow above
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - halfLen * 0.72, cy - rad - 24);
+        ctx.lineTo(cx + halfLen * 0.72, cy - rad - 24);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx + halfLen * 0.72 - 8, cy - rad - 29);
+        ctx.lineTo(cx + halfLen * 0.72, cy - rad - 24);
+        ctx.lineTo(cx + halfLen * 0.72 - 8, cy - rad - 19);
+        ctx.stroke();
+        ctx.fillStyle = '#7dd3fc';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('p = q · l', cx, cy - rad - 36);
+
+        draw3DRod(ctx, cx - halfLen, cy, cx + halfLen, cy, 6);
+        draw3DSphere(ctx, cx - halfLen, cy, rad, '#bae6fd', '#0ea5e9', '#075985', '−q', '#082f49');
+        draw3DSphere(ctx, cx + halfLen, cy, rad, '#fecdd3', '#f43f5e', '#881337', '+q', '#ffffff');
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText('l = ' + l.toFixed(1) + ' l₀', cx, cy + rad + 22);
+      }
+      dpQ.addEventListener('input', drawDipoleStruct);
+      dpL.addEventListener('input', drawDipoleStruct);
+
+      // --- SLIDE 3: 3D Dipole in Field (3-step animation) ---
+      const dpFieldCanvas = document.getElementById('dipoleFieldCanvas');
+      const dpStep1 = document.getElementById('dpStep1');
+      const dpStep2 = document.getElementById('dpStep2');
+      const dpStep3 = document.getElementById('dpStep3');
+      const dpStepDesc = document.getElementById('dpStepDesc');
+
+      let dpMode = 1;
+      let dpAngle = -0.88;
+      let dpAnimId = null;
+
+      function setDpStep(step) {
+        dpMode = step;
+        [dpStep1, dpStep2, dpStep3].forEach((b, i) => b.classList.toggle('active-step', i + 1 === step));
+        if (dpAnimId) { cancelAnimationFrame(dpAnimId); dpAnimId = null; }
+
+        if (step === 1) {
+          dpAngle = -0.88;
+          dpStepDesc.textContent = "1-bosqich: Tashqi maydon o'chirilgan (E = 0). 3D dipol burchak ostida tinch turibdi.";
+          drawDipoleField();
+        } else if (step === 2) {
+          dpAngle = -0.88;
+          dpStepDesc.textContent = "2-bosqich: E maydon yoqildi! +q uchiga o'ngga (F⁺), −q uchiga chapga (F⁻) kuch ta'sir qilmoqda.";
+          drawDipoleField();
+        } else {
+          dpAngle = -0.88;
+          dpStepDesc.textContent = "3-bosqich: F⁺ va F⁻ juft kuchlari ta'sirida 3D dipol aylanib, maydon bo'ylab tizilmoqda.";
+          function animateRot() {
+            dpAngle += (0 - dpAngle) * 0.06;
+            drawDipoleField();
+            if (Math.abs(dpAngle) > 0.01) {
+              dpAnimId = requestAnimationFrame(animateRot);
+            } else {
+              dpAngle = 0;
+              drawDipoleField();
+            }
+          }
+          dpAnimId = requestAnimationFrame(animateRot);
+        }
+      }
+      dpStep1.addEventListener('click', () => setDpStep(1));
+      dpStep2.addEventListener('click', () => setDpStep(2));
+      dpStep3.addEventListener('click', () => setDpStep(3));
+
+      function drawDipoleField() {
+        const { ctx, w, h } = sizeCanvas(dpFieldCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        if (dpMode >= 2) drawFieldRibbons(ctx, w, h, 0.42);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const r = 60;
+        const px = cx + r * Math.cos(dpAngle);
+        const py = cy + r * Math.sin(dpAngle) * 0.78;
+        const nx = cx - r * Math.cos(dpAngle);
+        const ny = cy - r * Math.sin(dpAngle) * 0.78;
+
+        draw3DRod(ctx, nx, ny, px, py, 6);
+        if (ny < py) {
+          draw3DSphere(ctx, nx, ny, 17, '#bae6fd', '#0ea5e9', '#075985', '−q', '#082f49');
+          draw3DSphere(ctx, px, py, 19, '#fecdd3', '#f43f5e', '#881337', '+q', '#ffffff');
+        } else {
+          draw3DSphere(ctx, px, py, 18, '#fecdd3', '#f43f5e', '#881337', '+q', '#ffffff');
+          draw3DSphere(ctx, nx, ny, 18, '#bae6fd', '#0ea5e9', '#075985', '−q', '#082f49');
+        }
+
+        if (dpMode >= 2 && Math.abs(dpAngle) > 0.05) {
+          ctx.strokeStyle = '#fb7185';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(px + 22, py);
+          ctx.lineTo(px + 68, py);
+          ctx.stroke();
+          ctx.fillStyle = '#fda4af';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText('F⁺ →', px + 74, py + 4);
+
+          ctx.strokeStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.moveTo(nx - 22, ny);
+          ctx.lineTo(nx - 68, ny);
+          ctx.stroke();
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillText('← F⁻', nx - 102, ny + 4);
+        }
+      }
+
+      // --- SLIDE 5: 3D Nonpolar ---
+      const npCanvas = document.getElementById('npCanvas');
+      const npSlider = document.getElementById('npSlider');
+      const npEVal = document.getElementById('npEVal');
+      const npBadge = document.getElementById('npBadge');
+      const npShift = document.getElementById('npShift');
+      const npDipole = document.getElementById('npDipole');
+
+      function drawNonpolar() {
+        const val = Number(npSlider.value);
+        npEVal.textContent = val + ' %';
+        npBadge.textContent = val === 0 ? 'E = 0' : 'E > 0';
+        npShift.textContent = (val * 0.045).toFixed(2) + ' pm';
+        npDipole.textContent = (val * 0.12).toFixed(2) + ' × 10⁻³⁰ C·m';
+
+        const { ctx, w, h } = sizeCanvas(npCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        if (val > 0) drawFieldRibbons(ctx, w, h, 0.15 + 0.45 * (val / 100));
+
+        const shift = (val / 100) * 16;
+        const stretch = (val / 100) * 13;
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 3; c++) {
+            const cx = (w / 4) * (c + 1) + Math.sin((masterTime || 0) * 0.004 + c + r) * 2.5;
+            const cy = (h / 3) * (r + 1);
+            const rx = 23 + stretch;
+            const ry = 23 - stretch * 0.25;
+            const ex = cx - shift * 0.45;
+
+            // 3D translucent glass electron shell
+            const g = ctx.createRadialGradient(ex - rx * 0.35, cy - ry * 0.35, 3, ex, cy, rx);
+            g.addColorStop(0, 'rgba(186, 230, 253, 0.55)');
+            g.addColorStop(0.6, 'rgba(56, 189, 248, 0.24)');
+            g.addColorStop(1, 'rgba(7, 89, 133, 0.45)');
+            ctx.fillStyle = g;
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.75)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.ellipse(ex, cy, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3D inner nucleus
+            draw3DSphere(ctx, cx + shift * 0.65, cy, 7, '#fecdd3', '#f43f5e', '#881337');
+          }
+        }
+      }
+      npSlider.addEventListener('input', drawNonpolar);
+
+      // --- SLIDE 6: 3D Polar ---
+      const plCanvas = document.getElementById('plCanvas');
+      const plESlider = document.getElementById('plESlider');
+      const plTSlider = document.getElementById('plTSlider');
+      const plEVal = document.getElementById('plEVal');
+      const plTVal = document.getElementById('plTVal');
+      const plBadge = document.getElementById('plBadge');
+      const randAngles = [-2.4, 0.8, 2.1, -0.9, 1.5, 2.8, -1.7, 0.3, -2.9, 1.1, -0.5, 2.3];
+
+      function drawPolar() {
+        const E = Number(plESlider.value);
+        const T = Number(plTSlider.value);
+        plEVal.textContent = E + ' %';
+        plTVal.textContent = T + ' K';
+
+        const x = (E / 100) * (300 / T) * 3.2;
+        const align = Math.min(0.96, x / Math.sqrt(1 + x * x));
+        plBadge.textContent = 'Tartib: ' + Math.round(align * 100) + '%';
+
+        const { ctx, w, h } = sizeCanvas(plCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        if (E > 0) drawFieldRibbons(ctx, w, h, 0.15 + 0.45 * (E / 100));
+
+        let k = 0;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 4; c++) {
+            const cx = (w / 5) * (c + 1);
+            const cy = 34 + ((h - 42) / 4) * (r + 1);
+            const ang = randAngles[k++ % randAngles.length] * (1 - align) + Math.sin((masterTime || 0) * 0.006 + k) * (0.04 + (T / 800) * 0.16);
+            const dx = Math.cos(ang) * 14;
+            const dy = Math.sin(ang) * 10;
+            draw3DRod(ctx, cx - dx, cy - dy, cx + dx, cy + dy, 4);
+            draw3DSphere(ctx, cx - dx, cy - dy, 8.5, '#bae6fd', '#0ea5e9', '#075985', '−', '#082f49');
+            draw3DSphere(ctx, cx + dx, cy + dy, 8.5, '#fecdd3', '#f43f5e', '#881337', '+', '#ffffff');
+          }
+        }
+      }
+      plESlider.addEventListener('input', drawPolar);
+      plTSlider.addEventListener('input', drawPolar);
+
+      // --- SLIDE 7: 3D Isometric Ion Crystal ---
+      const ionCanvas = document.getElementById('ionCanvas');
+      const ionBtn = document.getElementById('ionBtn');
+      const ionCap = document.getElementById('ionCap');
+      let ionOn = false;
+
+      function drawIon() {
+        const { ctx, w, h } = sizeCanvas(ionCanvas);
+        ctx.clearRect(0, 0, w, h);
+        if (ionOn) drawFieldRibbons(ctx, w, h, 0.42);
+
+        const shift = ionOn ? 14 : 0;
+        const cx = w / 2;
+        const cy = h / 2 + 4;
+        const nodes = [];
+
+        // 3D lattice: 4 cols x 2 rows x 2 depth layers
+        for (let z = 0; z < 2; z++) {
+          for (let r = 0; r < 2; r++) {
+            for (let c = 0; c < 4; c++) {
+              const isPos = (c + r + z) % 2 === 0;
+              const isoX = (c - 1.5) * 62 + (z === 0 ? -18 : 18) + (isPos ? shift : -shift);
+              const isoY = (r - 0.5) * 60 + (z === 0 ? -16 : 16) + Math.sin((masterTime || 0) * 0.005 + c + r + z) * 2.2;
+              nodes.push({ x: cx + isoX, y: cy + isoY, z, isPos });
+            }
+          }
+        }
+
+        // Draw back-to-front (z=0 then z=1) with 3D bonds
+        nodes.sort((a, b) => a.z - b.z);
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+            if (d < 82) {
+              ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+        nodes.forEach((n) => {
+          const scale = n.z === 0 ? 0.86 : 1.05;
+          if (n.isPos) {
+            draw3DSphere(ctx, n.x, n.y, 12 * scale, '#fecdd3', '#f43f5e', '#881337', 'Na⁺', '#ffffff');
+          } else {
+            draw3DSphere(ctx, n.x, n.y, 14.5 * scale, '#bae6fd', '#0ea5e9', '#075985', 'Cl⁻', '#082f49');
+          }
+        });
+      }
+      ionBtn.addEventListener('click', () => {
+        ionOn = !ionOn;
+        ionBtn.textContent = ionOn ? "Maydonni o'chirish (E = 0)" : "Maydonni yoqish (E > 0)";
+        ionCap.textContent = ionOn
+          ? "E > 0: Na⁺ o'ngga, Cl⁻ chapga ozgina siljidi — lekin 3D kristall panjara ularni qo'yib yubormaydi."
+          : 'E = 0: Musbat (Na⁺) va manfiy (Cl⁻) ionlar 3D simmetrik panjarada turibdi.';
+        drawIon();
+      });
+
+      // --- SLIDE 9: 3D Piezo Crystal ---
+      const piezoCanvas = document.getElementById('piezoCanvas');
+      const piezoBtn = document.getElementById('piezoBtn');
+      const piezoCap = document.getElementById('piezoCap');
+      let squeezed = false;
+
+      function drawPiezo() {
+        const { ctx, w, h } = sizeCanvas(piezoCanvas);
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2;
+        const cy = h / 2 + 6 + Math.sin((masterTime || 0) * 0.004) * 2.5;
+        const bw = squeezed ? 132 : 106;
+        const bh = squeezed ? 54 : 78;
+        const dx = 28, dy = -22;
+
+        if (squeezed) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = 'bold 13px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('↓ Bosim (F)', cx + 10, cy - bh / 2 - 28);
+          ctx.fillText('↑ Bosim (F)', cx + 10, cy + bh / 2 + 24);
+        }
+
+        const x0 = cx - bw / 2 - 10;
+        const y0 = cy - bh / 2 + 8;
+
+        // Top 3D face
+        ctx.fillStyle = 'rgba(165, 180, 252, 0.35)';
+        ctx.strokeStyle = 'rgba(199, 210, 254, 0.8)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x0 + dx, y0 + dy);
+        ctx.lineTo(x0 + bw + dx, y0 + dy);
+        ctx.lineTo(x0 + bw, y0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Right 3D face
+        ctx.fillStyle = 'rgba(79, 70, 229, 0.38)';
+        ctx.beginPath();
+        ctx.moveTo(x0 + bw, y0);
+        ctx.lineTo(x0 + bw + dx, y0 + dy);
+        ctx.lineTo(x0 + bw + dx, y0 + bh + dy);
+        ctx.lineTo(x0 + bw, y0 + bh);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Front 3D face
+        const fg = ctx.createLinearGradient(x0, y0, x0 + bw, y0 + bh);
+        fg.addColorStop(0, 'rgba(129, 140, 248, 0.42)');
+        fg.addColorStop(1, 'rgba(56, 189, 248, 0.24)');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.rect(x0, y0, bw, bh);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(squeezed ? 'SiO₂ (U > 0 V ⚡)' : 'SiO₂ (0 V)', x0 + bw / 2, y0 + bh / 2);
+
+        if (squeezed) {
+          ctx.fillStyle = '#fda4af';
+          ctx.fillText('+ + +', x0 - 26, y0 + bh / 2);
+          ctx.fillStyle = '#7dd3fc';
+          ctx.fillText('− − −', x0 + bw + dx + 26, y0 + bh / 2 + dy / 2);
+        }
+      }
+      piezoBtn.addEventListener('click', () => {
+        squeezed = !squeezed;
+        piezoBtn.textContent = squeezed ? "Qo'yib yuborish" : "Kristallni siqish";
+        piezoCap.textContent = squeezed
+          ? "3D kristall siqildi! Zaryad markazlari siljib, uchlarida elektr kuchlanish (tok) hosil bo'ldi."
+          : '3D kvars kristalli tinch holatda: uchlarida kuchlanish = 0 V.';
+        drawPiezo();
+      });
+
+      // --- SLIDE 12: Dispersion Canvas ---
+      const dispCanvas = document.getElementById('dispCanvas');
+      const dispSlider = document.getElementById('dispSlider');
+      const dispFVal = document.getElementById('dispFVal');
+      const dispBadge = document.getElementById('dispBadge');
+
+      function drawDisp(t) {
+        const time = t || performance.now();
+        const v = Number(dispSlider.value);
+        let freqLabel = '10³ Hz (Radio)';
+        let badgeText = 'Orientatsion + Ion + Elektron';
+        if (v > 35 && v <= 68) {
+          freqLabel = '10⁹ Hz (Mikroto\'lqin)';
+          badgeText = 'Ion + Elektron (yo\'qotish yuqori)';
+        } else if (v > 68) {
+          freqLabel = '10¹⁵ Hz (Optik yorug\'lik)';
+          badgeText = 'Faqat Elektron (n = √ε)';
+        }
+        dispFVal.textContent = freqLabel;
+        dispBadge.textContent = badgeText;
+
+        const { ctx, w, h } = sizeCanvas(dispCanvas);
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw smooth dispersion step curve
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(32, 24);
+        ctx.lineTo(32, h - 28);
+        ctx.lineTo(w - 20, h - 28);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let px = 32; px <= w - 24; px += 4) {
+          const u = (px - 32) / (w - 56);
+          const s1 = 1 / (1 + Math.exp((u - 0.35) * 18));
+          const s2 = 1 / (1 + Math.exp((u - 0.72) * 18));
+          const epsNorm = 0.2 + 0.45 * s1 + 0.28 * s2;
+          const py = (h - 32) - epsNorm * (h - 64);
+          if (px === 32) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Current frequency 3D glowing marker on curve
+        const uCur = v / 100;
+        const cx = 32 + uCur * (w - 56);
+        const s1c = 1 / (1 + Math.exp((uCur - 0.35) * 18));
+        const s2c = 1 / (1 + Math.exp((uCur - 0.72) * 18));
+        const cy = (h - 32) - (0.2 + 0.45 * s1c + 0.28 * s2c) * (h - 64);
+
+        const pulse = 7 + Math.sin(time * 0.006) * 1.8;
+        draw3DSphere(ctx, cx, cy, pulse, '#fde68a', '#f59e0b', '#92400e');
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('ε', 16, 30);
+        ctx.textAlign = 'right';
+        ctx.fillText('Chastota (ω) →', w - 22, h - 10);
+      }
+      dispSlider.addEventListener('input', () => drawDisp());
+
+      // --- PROOF MODAL ---
+      const proofData = {
+        dipoleTorque: {
+          title: 'Dipolning aylanish momenti (M = p·E·sin α) isboti',
+          steps: [
+            { h: '1-qadam: Kuchlarni topish', p: 'Maydonda +q zaryadga F⁺ = q·E, −q zaryadga F⁻ = q·E kuch qarama-qarshi yo\'nalishda ta\'sir qiladi.' },
+            { h: '2-qadam: Kuch yelkasi', p: 'Ikki kuch chiziqlari orasidagi perpendikulyar masofa (yelka) h = l · sin(α) ga teng.' },
+            { h: '3-qadam: Aylantiruvchi moment', p: 'Juft kuch momenti M = F · h = (q · E) · (l · sin α) = (q · l) · E · sin α = p · E · sin α.' }
+          ]
+        },
+        nonpolar: {
+          title: 'Qutbsiz model va Klauzius–Mossotti formulasi isboti',
+          steps: [
+            { h: '1-qadam: Elastik siljish muvozanati', p: 'Elektron bulutini q·E_lok kuch tortadi, yadroga bog\'lovchi kvazielastik kuch k·Δx ushlab turadi: q·E_lok = k·Δx ⇒ Δx = (q/k)·E_lok.' },
+            { h: '2-qadam: Induksiyalangan dipol', p: 'p = q·Δx = (q²/k)·E_lok = α·ε₀·E_lok (bu yerda α = q²/(k·ε₀) — qutblanuvchanlik).' },
+            { h: '3-qadam: Klauzius–Mossotti tenglamasi', p: 'P = n·p = n·α·ε₀·(E + P/(3ε₀)) hamda P = ε₀(ε−1)E tengliklarini birlashtirsak: (ε−1)/(ε+2) = n·α/3 kelib chiqadi.' }
+          ]
+        },
+        polar: {
+          title: 'Orientatsion qutblanish (Lanjuven–Debay) isboti',
+          steps: [
+            { h: '1-qadam: Dipol energiyasi', p: 'Maydon bilan θ burchak ostida turgan dipolning potensial energiyasi U = −p₀ · E_lok · cos(θ).' },
+            { h: '2-qadam: Bolsman taqsimoti', p: 'Issiqlik harakati k_B·T bilan raqobatda o\'rtacha proyeksiya Lanjuven funksiyasi L(x) = coth(x) − 1/x orqali topiladi (x = p₀E_lok / k_B T).' },
+            { h: '3-qadam: Kuchsiz maydon yaqinlashuvi', p: 'Odatiy maydonlarda x ≪ 1 bo\'lgani uchun L(x) ≈ x/3. Natijada P_or = n · p₀ · (x/3) = (n·p₀² / 3 k_B T) · E_lok.' }
+          ]
+        },
+        lorentz: {
+          title: 'Lorents lokal maydoni (E_lok = E + P/3ε₀) isboti',
+          steps: [
+            { h: '1-qadam: Lorents sferasi usuli', p: 'Molekula atrofida xayoliy sharcha ajratamiz: E_lok = E + E_sfera + E_yaqin.' },
+            { h: '2-qadam: Yaqin qo\'shnilar maydoni', p: 'Simmetrik izotrop muhit yoki kubik panjarada yaqin qo\'shnilar maydoni bir-birini yo\'qotadi: E_yaqin = 0.' },
+            { h: '3-qadam: Sfera devori zaryadlari', p: 'Sharcha devoridagi bog\'langan zaryadlar sirt zichligi σ = P·cos(θ) ni sfera bo\'ylab integrallash natijasida markazda E_sfera = P / (3ε₀) maydon hosil bo\'ladi.' }
+          ]
+        },
+        gauss: {
+          title: 'Dielektriklar uchun Gauss qonuni (D = ε₀E + P) isboti',
+          steps: [
+            { h: '1-qadam: Umumiy Gauss teoremasi', p: 'Vakuumda ∮ E·dS = (q_erkin + q_bog\'langan) / ε₀.' },
+            { h: '2-qadam: Bog\'langan zaryad va P', p: 'Bog\'langan zaryad yopiq sirtdan chiqayotgan qutblanish oqimiga teng: q_bog\'langan = −∮ P·dS.' },
+            { h: '3-qadam: Siljish vektori D', p: 'Uni tenglikning chap tomoniga o\'tkazsak: ∮ (ε₀E + P)·dS = q_erkin. Demak D = ε₀E + P.' }
+          ]
+        },
+        boundary: {
+          title: 'Bog\'langan zaryad (σ_b = P_n) va Sinish qonuni isboti',
+          steps: [
+            { h: '1-qadam: Sirtdagi dipollar siljishi', p: 'Qutblanish P ta\'sirida ΔS yuzadan tashqariga n·q·(l·cos θ) zaryad chiqadi.' },
+            { h: '2-qadam: Sirt zaryad zichligi', p: 'Uni ΔS ga bo\'lsak: σ_b = n·q·l·cos(θ) = P·cos(θ) = P_n.' },
+            { h: '3-qadam: Chegara shartidan sinish', p: 'E₁τ = E₂τ va ε₁E₁n = ε₂E₂n nisbatini olsak: (E₁n/E₁τ)/(E₂n/E₂τ) = ε₂/ε₁ ⇒ tan(α₁)/tan(α₂) = ε₁/ε₂.' }
+          ]
+        },
+        energy: {
+          title: 'Dielektrikdagi maydon energiyasi (w = ½ ε₀εE²) isboti',
+          steps: [
+            { h: '1-qadam: Kondensator energiyasi', p: 'Dielektrik to\'ldirilgan yassi kondensatorda sig\'im C = ε₀εS/d, kuchlanish U = E·d.' },
+            { h: '2-qadam: To\'liq energiya', p: 'W = ½ C U² = ½ (ε₀εS/d) · (E·d)² = ½ ε₀εE² · (S·d).' },
+            { h: '3-qadam: Hajm birligiga bo\'lish', p: 'Hajm V = S·d ga bo\'lsak, energiya zichligi w = W/V = ½ ε₀εE² = ½ E·D chiqadi.' }
+          ]
+        }
+      };
+
+      const modal = document.getElementById('proofModal');
+      const proofTitle = document.getElementById('proofTitle');
+      const proofBody = document.getElementById('proofBody');
+      const closeBtn = document.getElementById('closeProofBtn');
+
+      function openProof(key) {
+        const data = proofData[key];
+        if (!data) return;
+        proofTitle.textContent = data.title;
+        proofBody.innerHTML = data.steps.map((s) =>
+          '<div class="proof-step"><strong>' + s.h + '</strong><p>' + s.p + '</p></div>'
+        ).join('');
+        modal.classList.add('open');
+      }
+      function closeProof() {
+        modal.classList.remove('open');
+      }
+
+      document.querySelectorAll('.btn-proof').forEach((b) => {
+        b.addEventListener('click', () => openProof(b.getAttribute('data-proof')));
+      });
+      closeBtn.addEventListener('click', closeProof);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProof();
+      });
+
+      // --- Full-screen Animated 3D Background Canvas ---
+      const bgCanvas = document.getElementById('bgCanvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      const bgParticles = Array.from({ length: 34 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 2 + (i % 4) * 1.4,
+        vx: (Math.random() - 0.5) * 0.00035,
+        vy: (Math.random() - 0.5) * 0.00035,
+        hue: i % 3 === 0 ? '56, 189, 248' : (i % 3 === 1 ? '129, 140, 248' : '244, 63, 94')
+      }));
+
+      function renderBg(t) {
+        const dpr = window.devicePixelRatio || 1;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (bgCanvas.width !== w * dpr || bgCanvas.height !== h * dpr) {
+          bgCanvas.width = w * dpr;
+          bgCanvas.height = h * dpr;
+        }
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bgCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < bgParticles.length; i++) {
+          const p = bgParticles[i];
+          p.x = (p.x + p.vx + 1) % 1;
+          p.y = (p.y + p.vy + 1) % 1;
+          const px = p.x * w;
+          const py = p.y * h + Math.sin(t * 0.001 + i) * 8;
+
+          for (let j = i + 1; j < bgParticles.length; j++) {
+            const q = bgParticles[j];
+            const qx = q.x * w;
+            const qy = q.y * h + Math.sin(t * 0.001 + j) * 8;
+            const d = Math.hypot(px - qx, py - qy);
+            if (d < 140) {
+              bgCtx.strokeStyle = 'rgba(56, 189, 248, ' + ((1 - d / 140) * 0.12).toFixed(3) + ')';
+              bgCtx.lineWidth = 1;
+              bgCtx.beginPath();
+              bgCtx.moveTo(px, py);
+              bgCtx.lineTo(qx, qy);
+              bgCtx.stroke();
+            }
+          }
+
+          const g = bgCtx.createRadialGradient(px - p.r * 0.3, py - p.r * 0.3, 0.5, px, py, p.r * 2.2);
+          g.addColorStop(0, 'rgba(255, 255, 255, 0.65)');
+          g.addColorStop(0.45, 'rgba(' + p.hue + ', 0.45)');
+          g.addColorStop(1, 'rgba(' + p.hue + ', 0)');
+          bgCtx.fillStyle = g;
+          bgCtx.beginPath();
+          bgCtx.arc(px, py, p.r * 2.2, 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+      }
+
+      // --- SLIDE 11: 3D Lab 1 (Capacitor + Dielectric) ---
+      const lab1Canvas = document.getElementById('lab1Canvas');
+      const lab1USlider = document.getElementById('lab1USlider');
+      const lab1UVal = document.getElementById('lab1UVal');
+      const lab1COut = document.getElementById('lab1COut');
+      const lab1EOut = document.getElementById('lab1EOut');
+      const lab1QOut = document.getElementById('lab1QOut');
+      const lab1WOut = document.getElementById('lab1WOut');
+      let lab1Eps = 1;
+      let lab1SlideProg = 0;
+
+      document.querySelectorAll('[data-diel]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-diel]').forEach((b) => b.classList.remove('active-step'));
+          btn.classList.add('active-step');
+          lab1Eps = parseFloat(btn.getAttribute('data-diel')) || 1;
+          updateLab1KPIs();
+        });
+      });
+
+      function updateLab1KPIs() {
+        const U = Number(lab1USlider.value);
+        lab1UVal.textContent = U + ' V';
+        const C = 10 * lab1Eps;
+        const E = 100 / lab1Eps;
+        const Q = C * U;
+        const W = 0.5 * C * U * U * 0.001; // nJ
+        lab1COut.textContent = C.toFixed(1) + ' pF';
+        lab1EOut.textContent = E.toFixed(1) + ' %';
+        lab1QOut.textContent = Q.toFixed(0) + ' pC';
+        lab1WOut.textContent = W.toFixed(2) + ' nJ';
+      }
+      lab1USlider.addEventListener('input', updateLab1KPIs);
+
+      function drawLab1(t) {
+        const time = t || performance.now();
+        const target = lab1Eps > 1 ? 1 : 0;
+        lab1SlideProg += (target - lab1SlideProg) * 0.08;
+
+        const { ctx, w, h } = sizeCanvas(lab1Canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2 + 6;
+        const pw = 180;
+        const ph = 14;
+
+        // Top 3D + plate
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.78)';
+        ctx.strokeStyle = '#fda4af';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(cx - pw / 2, cy - 68, pw, ph, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Bottom 3D - plate
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.78)';
+        ctx.strokeStyle = '#bae6fd';
+        ctx.beginPath();
+        ctx.roundRect(cx - pw / 2, cy + 54, pw, ph, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('+ + + + + + + +', cx, cy - 58);
+        ctx.fillStyle = '#082f49';
+        ctx.fillText('− − − − − − − −', cx, cy + 64);
+
+        // Field arrows downward
+        const U = Number(lab1USlider.value);
+        const arrowAlpha = Math.min(0.85, (0.2 + (U / 24) * 0.65) / Math.pow(lab1Eps, 0.25));
+        for (let i = -2; i <= 2; i++) {
+          const ax = cx + i * 32;
+          const ayOff = (time * 0.04) % 24;
+          ctx.strokeStyle = 'rgba(56, 189, 248, ' + arrowAlpha.toFixed(2) + ')';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(ax, cy - 48);
+          ctx.lineTo(ax, cy + 48);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(125, 211, 252, ' + arrowAlpha.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(ax, cy - 40 + ayOff * 3.2, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Sliding 3D dielectric slab
+        if (lab1SlideProg > 0.02) {
+          const slabX = cx - 76 + (1 - lab1SlideProg) * 210;
+          const slabY = cy - 42;
+          const sw = 152, sh = 84;
+          const dx = 18, dy = -12;
+
+          // Top face
+          ctx.fillStyle = 'rgba(165, 180, 252, 0.28)';
+          ctx.strokeStyle = 'rgba(199, 210, 254, 0.65)';
+          ctx.beginPath();
+          ctx.moveTo(slabX, slabY);
+          ctx.lineTo(slabX + dx, slabY + dy);
+          ctx.lineTo(slabX + sw + dx, slabY + dy);
+          ctx.lineTo(slabX + sw, slabY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Front face
+          ctx.fillStyle = lab1Eps === 80 ? 'rgba(56, 189, 248, 0.25)' : 'rgba(129, 140, 248, 0.28)';
+          ctx.beginPath();
+          ctx.rect(slabX, slabY, sw, sh);
+          ctx.fill();
+          ctx.stroke();
+
+          // Aligned vertical dipoles inside slab
+          for (let c = 0; c < 4; c++) {
+            const dpx = slabX + 26 + c * 34;
+            const dpy = slabY + sh / 2 + Math.sin(time * 0.004 + c) * 2;
+            draw3DRod(ctx, dpx, dpy - 12, dpx, dpy + 12, 3);
+            draw3DSphere(ctx, dpx, dpy - 12, 6.5, '#bae6fd', '#0ea5e9', '#075985');
+            draw3DSphere(ctx, dpx, dpy + 12, 6.5, '#fecdd3', '#f43f5e', '#881337');
+          }
+        }
+      }
+
+      // --- SLIDE 12: 3D Lab 2 (Breakdown / Ionization) ---
+      const lab2Canvas = document.getElementById('lab2Canvas');
+      const lab2ESlider = document.getElementById('lab2ESlider');
+      const lab2TSlider = document.getElementById('lab2TSlider');
+      const lab2EVal = document.getElementById('lab2EVal');
+      const lab2TVal = document.getElementById('lab2TVal');
+      const lab2Status = document.getElementById('lab2Status');
+      const lab2ElecOut = document.getElementById('lab2ElecOut');
+
+      function updateLab2KPIs() {
+        const E = Number(lab2ESlider.value);
+        const T = Number(lab2TSlider.value);
+        lab2EVal.textContent = E + ' kV/mm';
+        lab2TVal.textContent = T + ' K';
+        const effKrit = Math.max(18, 30 - (T - 300) * 0.015);
+        const broken = E >= effKrit;
+        lab2Status.textContent = broken ? 'Holat: TESHILISH (Ionlanish ⚡)' : 'Holat: Barqaror dielektrik';
+        lab2Status.style.color = broken ? '#fda4af' : '#38bdf8';
+        const pct = broken ? Math.min(100, Math.round((E - effKrit + 8) * 3.5)) : 0;
+        lab2ElecOut.textContent = pct + ' %';
+      }
+      lab2ESlider.addEventListener('input', updateLab2KPIs);
+      lab2TSlider.addEventListener('input', updateLab2KPIs);
+
+      function drawLab2(t) {
+        const time = t || performance.now();
+        const E = Number(lab2ESlider.value);
+        const T = Number(lab2TSlider.value);
+        const effKrit = Math.max(18, 30 - (T - 300) * 0.015);
+        const broken = E >= effKrit;
+
+        const { ctx, w, h } = sizeCanvas(lab2Canvas);
+        ctx.clearRect(0, 0, w, h);
+
+        // Chamber electrodes
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(18, 22, 12, h - 44);
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(w - 30, 22, 12, h - 44);
+
+        const vib = (T / 300) * 3.2;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 4; c++) {
+            const cx = (w / 5) * (c + 1) + Math.sin(time * 0.012 + r * 2 + c) * vib;
+            const cy = (h / 4) * (r + 1) + Math.cos(time * 0.015 + c * 3 + r) * vib;
+            if (!broken) {
+              const stretch = (E / 35) * 10;
+              ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+              ctx.strokeStyle = '#38bdf8';
+              ctx.lineWidth = 1.3;
+              ctx.beginPath();
+              ctx.ellipse(cx - stretch * 0.3, cy, 16 + stretch, 16 - stretch * 0.2, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+              draw3DSphere(ctx, cx + stretch * 0.5, cy, 6, '#fecdd3', '#f43f5e', '#881337');
+            } else {
+              // Ionized positive cores + flying free electrons!
+              draw3DSphere(ctx, cx, cy, 9, '#fde68a', '#f59e0b', '#92400e', '+', '#ffffff');
+              const ex = ((cx + time * 0.28 + c * 55) % (w - 80)) + 40;
+              const ey = cy + Math.sin(time * 0.02 + c) * 14;
+              draw3DSphere(ctx, ex, ey, 4.5, '#e0f2fe', '#38bdf8', '#0369a1');
+            }
+          }
+        }
+
+        // Breakdown lightning arc
+        if (broken) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(30, h / 2);
+          for (let seg = 1; seg <= 8; seg++) {
+            const lx = 30 + ((w - 60) / 8) * seg;
+            const ly = h / 2 + Math.sin(time * 0.05 + seg * 3.1) * 28;
+            ctx.lineTo(lx, ly);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // --- Master 60fps Animation Loop for ALL slides & background ---
+      let masterTime = 0;
+      function masterLoop(t) {
+        masterTime = t;
+        renderBg(t);
+        if (current === 1) drawDipoleStruct(t);
+        if (current === 2) drawDipoleField(t);
+        if (current === 4) drawNonpolar(t);
+        if (current === 5) drawPolar(t);
+        if (current === 6) drawIon(t);
+        if (current === 8) drawPiezo(t);
+        if (current === 11) drawDisp(t);
+        if (current === 13) drawLab1(t);
+        if (current === 14) drawLab2(t);
+        requestAnimationFrame(masterLoop);
+      }
+      updateLab1KPIs();
+      updateLab2KPIs();
+      requestAnimationFrame(masterLoop);
+
+      window.addEventListener('resize', () => {
+        if (current === 1) drawDipoleStruct();
+        if (current === 2) drawDipoleField();
+        if (current === 4) drawNonpolar();
+        if (current === 5) drawPolar();
+        if (current === 6) drawIon();
+        if (current === 8) drawPiezo();
+      });
+
+      buildDots();
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>
